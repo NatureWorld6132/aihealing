@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>AI Digital Healing</title>
-<meta name="claude:search" content="매일 아침 전 세계 AI 뉴스 가운데 중요한 다섯 가지를 골라 한국어로 정리하는 뉴스레터 사이트. 각 소식에 핵심 내용, 왜 중요한지, 확인할 점, 출처 링크가 있고 지난 호를 찾아볼 수 있다. 하늘색 바탕에 노란 해가 떠오르는 첫 화면. AI 데일리 뉴스, 뉴스 브리핑, 데일리 다이제스트.">
+<meta name="claude:search" content="매일 아침 전 세계 AI 뉴스 가운데 중요한 다섯 가지를 골라 한국어로 정리하는 뉴스레터 사이트. 각 소식에 핵심 내용, 왜 중요한지, 확인할 점, 출처 링크가 있고 지난 호를 찾아볼 수 있다. 위쪽 목차 버튼으로 원하는 뉴스로 바로 이동한다. 하늘색 바탕에 노란 해가 떠오르는 첫 화면. AI 데일리 뉴스, 뉴스 브리핑, 데일리 다이제스트.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="매일 아침 전 세계 AI 뉴스 핵심 5가지를 출처와 함께 정리합니다.">
 <meta property="og:title" content="AI Digital Healing">
@@ -25,6 +25,14 @@ header{background:var(--sky);position:relative;overflow:hidden}
 .logo{font-size:21px;text-decoration:none}
 .top nav{display:flex;gap:4px}.top nav a{min-height:44px;padding:8px 10px;font-weight:500;text-decoration:none;font-size:15px}
 .top nav a:hover{text-decoration:underline}
+.bar{position:sticky;top:0;z-index:5;background:var(--sky)}
+#menu{min-height:44px;padding:8px 16px;font-size:15px}
+#panel{position:absolute;inset:100% 0 auto;background:var(--bg);border-block:1.5px solid var(--ink);max-height:calc(100vh - 80px);overflow-y:auto;overscroll-behavior:contain;padding-block:22px 26px}
+#panel .w{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px clamp(24px,5vw,72px)}
+#panel h2{font-size:18px;margin-bottom:6px}#panel ol,#panel ul{list-style:none;padding:0}
+#panel a{display:block;padding:10px 0;line-height:1.5;font-weight:500;text-decoration:none}#panel a:hover{text-decoration:underline;text-underline-offset:4px}
+#panel li+li{border-top:1px solid var(--line)}#panel ol a{display:grid;grid-template-columns:1.6em 1fr}#panel small{display:block;color:var(--soft);font-size:14px;font-weight:400}
+#panel ul+a{color:var(--link);text-decoration:underline;text-underline-offset:4px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,72px);position:relative;padding-block:clamp(20px,4vw,48px) clamp(150px,17vw,210px)}
 .hero h1{font-size:clamp(33px,4.6vw,52px);line-height:1.18}
 .hero .d{font-weight:500;margin-bottom:12px}.hero .s{margin-top:18px;max-width:32em}
@@ -50,11 +58,14 @@ input{font:16px "IBM Plex Sans KR",sans-serif;width:100%;max-width:420px;min-hei
 .row{display:grid;grid-template-columns:9.5em 1fr;gap:4px 20px;padding:16px 0;border-top:1.5px solid var(--ink);text-decoration:none}
 .row b:hover{text-decoration:underline}.row small{grid-column:2;font-size:15px;line-height:1.6}
 footer{background:var(--foot);color:#e6eef8;padding-block:36px;font-size:15px}footer p{max-width:46em}footer p+p{margin-top:8px}
-@media(max-width:760px){.hero,article{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:1fr}.row small{grid-column:1}}
+@media(max-width:420px){.logo{font-size:17px;white-space:nowrap}.top{gap:6px}.top nav{gap:0}.top nav a{padding-inline:7px;white-space:nowrap}#menu{padding-inline:12px;white-space:nowrap}}
+@media(max-width:760px){.hero,article,#panel .w{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:1fr}.row small{grid-column:1}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}#sun{animation:r 1.4s cubic-bezier(.2,.7,.2,1)}@keyframes r{from{transform:translateY(70px)}}}
 </style>
 </head>
 <body>
+<div class="bar"><div class="w top"><a class="logo" href="#latest">AI Digital Healing</a><nav aria-label="메뉴"><a href="#latest">오늘</a><a href="#archive">지난 호</a><button id="menu" aria-expanded="false" aria-controls="panel">목차</button></nav></div>
+<div id="panel" hidden><div class="w"><div><h2 id="pday">이번 호</h2><ol id="pnews"></ol></div><div><h2>최근 호</h2><ul id="pold"></ul><a href="#archive">지난 호 전체 보기와 검색</a></div></div></div></div>
 <header>
 <svg class="scene" viewBox="0 0 1200 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <circle id="sun" cx="600" cy="150" r="118" style="fill:var(--sun)"/>
@@ -62,7 +73,6 @@ footer{background:var(--foot);color:#e6eef8;padding-block:36px;font-size:15px}fo
 <path d="M0 176Q230 120 480 170T900 166T1200 150V210H0Z" style="fill:var(--hill)"/>
 </svg>
 <div class="w">
-<div class="top"><a class="logo" href="#latest">AI Digital Healing</a><nav aria-label="메뉴"><a href="#latest">오늘</a><a href="#archive">지난 호</a></nav></div>
 <div class="hero"><div><p class="d" id="date">불러오는 중</p><h1 id="head">매일 아침 AI 뉴스 다섯 가지</h1><p class="s" id="sum"></p></div><ol class="toc" id="toc"></ol></div>
 </div>
 </header>
@@ -78,7 +88,8 @@ const day=d=>{const[y,m,n]=d.split('-').map(Number);return `${y}년 ${m}월 ${n}
 const get=async p=>{const r=await fetch(p,{cache:'no-cache'});if(!r.ok)throw Error(p);return r.json()};
 let all=[],cur='',busy=0;
 // Scroll only this page: a native #anchor or scrollIntoView also moves the viewer around it.
-const jump=h=>{const e=document.querySelector(`[data-sec="${h}"]`);if(e)scrollTo(0,e.getBoundingClientRect().top+scrollY-20)};
+const jump=h=>{const e=document.querySelector(`[data-sec="${h}"]`);if(e)scrollTo(0,e.getBoundingClientRect().top+scrollY-document.querySelector('.bar').offsetHeight-16)};
+const menu=o=>{$('panel').hidden=!o;$('menu').setAttribute('aria-expanded',o)};
 const rows=()=>{const q=$('q').value.trim().toLowerCase();
  const hit=all.filter(x=>[x.date,day(x.date),x.headline,...x.titles].join(' ').toLowerCase().includes(q));
  $('rows').innerHTML=hit.map(x=>`<a class="row" href="#${esc(x.date)}"><span>${esc(day(x.date))}</span><b>${esc(x.headline)}</b><small>${x.titles.map(esc).join(' / ')}</small></a>`).join('')||'<p>찾는 내용이 없습니다. 다른 낱말로 찾아보세요.</p>'};
@@ -86,6 +97,8 @@ const show=async(d,scroll)=>{
  const n=++busy,s=await get(`issues/${d}.json`);if(n!==busy)return;cur=d;
  $('date').textContent=`${day(s.date)}, 제${s.no}호`;$('head').textContent=s.headline;$('sum').textContent=s.summary;
  $('toc').innerHTML=s.items.map((x,i)=>`<li><a href="#news-${i+1}">${i+1}<span>${esc(x.title)}</span></a></li>`).join('');
+ $('pday').textContent=`${day(s.date)} 뉴스`;$('pnews').innerHTML=$('toc').innerHTML;
+ $('pold').innerHTML=all.filter(x=>x.date!==d).slice(0,5).map(x=>`<li><a href="#${esc(x.date)}"><small>${esc(day(x.date))}</small>${esc(x.headline)}</a></li>`).join('')||'<li>아직 지난 호가 없습니다.</li>';
  $('list').innerHTML=s.items.map((x,i)=>`<article data-sec="news-${i+1}"><div><p class="k"><b>${i+1}</b>${esc(x.topic)}</p><h2>${esc(x.title)}</h2></div><div><p class="lead">${esc(x.lead)}</p><ul>${x.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><h3>왜 중요한가</h3><p>${esc(x.why)}</p>${x.caveat?`<h3>확인할 점</h3><p>${esc(x.caveat)}</p>`:''}<div class="src"><strong>출처</strong>${x.sources.map(o=>`<a href="${url(o.url)}" target="_blank" rel="noopener">${esc(o.title)} <span>(${esc(o.name)})</span></a>`).join('')}</div></div></article>`).join('');
  const i=all.findIndex(x=>x.date===d),a=all[i+1],b=all[i-1];
  $('end').innerHTML='<button id="copy">이번 호 텍스트 복사</button>'+(a?`<a class="btn" href="#${esc(a.date)}">이전 호</a>`:'')+(b?`<a class="btn" href="#${esc(b.date)}">다음 호</a>`:'');
@@ -97,7 +110,10 @@ const route=async(first)=>{const h=location.hash.slice(1);
  const d=all.some(x=>x.date===h)?h:all[0].date;await show(d,first!==true)}
  catch{$('date').textContent='이 호를 불러오지 못했습니다. 새로고침해 주세요.'}};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
- const h=a.getAttribute('href').slice(1);if(/^news-\d$|^archive$/.test(h)){e.preventDefault();jump(h)}else if(location.hash.slice(1)===h){e.preventDefault();scrollTo(0,0)}});
+ menu(false);const h=a.getAttribute('href').slice(1);if(/^news-\d$|^archive$/.test(h)){e.preventDefault();jump(h)}else if(location.hash.slice(1)===h){e.preventDefault();scrollTo(0,0)}});
+$('menu').onclick=()=>menu($('panel').hidden);
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.bar'))menu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('panel').hidden){menu(false);$('menu').focus()}});
 $('q').oninput=rows;addEventListener('hashchange',route);
 get('issues/index.json').then(x=>{all=x;rows();route(true)}).catch(()=>{$('date').textContent='뉴스를 불러오지 못했습니다. 새로고침해 주세요.'});
 }
