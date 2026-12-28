@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>AI Digital Healing</title>
+<meta name="claude:search" content="매일 아침 전 세계 AI 뉴스 가운데 중요한 다섯 가지를 골라 한국어로 정리하는 뉴스레터 사이트. 각 소식에 핵심 내용, 왜 중요한지, 확인할 점, 출처 링크가 있고 지난 호를 찾아볼 수 있다. 하늘색 바탕에 노란 해가 떠오르는 첫 화면. AI 데일리 뉴스, 뉴스 브리핑, 데일리 다이제스트.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="매일 아침 전 세계 AI 뉴스 핵심 5가지를 출처와 함께 정리합니다.">
+<meta property="og:title" content="AI Digital Healing">
+<meta property="og:description" content="매일 아침 전 세계 AI 뉴스 핵심 5가지를 출처와 함께 정리합니다.">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@600;800&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1a2c);--ink:light-dark(#10213a,#eef4fb);--soft:light-dark(#46566d,#b3c2d6);--line:light-dark(#d5dee9,#2b3b54);--sky:light-dark(#9fd2f7,#173a63);--hill:light-dark(#2166b0,#0a1525);--hill2:light-dark(#5ba3df,#102a49);--sun:light-dark(#ffd92e,#ffd445);--link:light-dark(#1557a0,#8cc7f8);--foot:light-dark(#10213a,#081120)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+h1,h2,h3,.logo{font-family:Hahmlet,"Nanum Myeongjo",serif;font-weight:800;line-height:1.3;margin:0;text-wrap:balance}
+a{color:inherit}p,ul,ol{margin:0}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.w{max-width:1160px;margin:auto;padding-inline:max(5vw,18px)}
+header{background:var(--sky);position:relative;overflow:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:16px;position:relative}
+.logo{font-size:21px;text-decoration:none}
+.top nav{display:flex;gap:4px}.top nav a{min-height:44px;padding:8px 10px;font-weight:500;text-decoration:none;font-size:15px}
+.top nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,72px);position:relative;padding-block:clamp(20px,4vw,48px) clamp(150px,17vw,210px)}
+.hero h1{font-size:clamp(33px,4.6vw,52px);line-height:1.18}
+.hero .d{font-weight:500;margin-bottom:12px}.hero .s{margin-top:18px;max-width:32em}
+.toc{list-style:none;padding:0}
+.toc a{display:grid;grid-template-columns:1.6em 1fr;padding:12px 0;text-decoration:none;font-weight:700;line-height:1.5;border-top:1.5px solid var(--ink)}
+.toc a:hover span{text-decoration:underline;text-underline-offset:4px}
+.scene{position:absolute;inset:auto 0 0;width:100%;height:clamp(140px,17vw,210px);display:block}
+article{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:14px clamp(24px,5vw,72px);padding-block:clamp(36px,5vw,64px);border-bottom:1px solid var(--line)}
+article h2{font-size:clamp(25px,2.9vw,34px)}
+.k{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:15px;margin-bottom:14px}
+.k b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--sun);color:#10213a;font:800 18px Hahmlet,serif}
+.lead{font-size:19px;font-weight:500;line-height:1.7}
+article ul{padding-left:1.15em;margin-top:16px}article li{margin-top:8px}article li::marker{color:var(--link)}
+h3{font-size:18px;margin-top:26px}h3+p{margin-top:6px}
+.src{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:15px}
+.src a{display:block;padding:7px 0;color:var(--link);text-underline-offset:4px}.src span{color:var(--soft)}
+.end{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-block:32px}
+button,.btn{font:500 16px/1.4 "IBM Plex Sans KR",sans-serif;min-height:46px;padding:11px 18px;border:1.5px solid var(--ink);border-radius:999px;background:none;color:var(--ink);cursor:pointer;text-decoration:none}
+button{background:var(--sun);border-color:var(--sun);color:#10213a}
+.arc{background:var(--sky);padding-block:clamp(36px,5vw,64px)}
+.arc h2{font-size:30px}
+input{font:16px "IBM Plex Sans KR",sans-serif;width:100%;max-width:420px;min-height:48px;padding:10px 16px;margin:18px 0 22px;border:1.5px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}
+.row{display:grid;grid-template-columns:9.5em 1fr;gap:4px 20px;padding:16px 0;border-top:1.5px solid var(--ink);text-decoration:none}
+.row b:hover{text-decoration:underline}.row small{grid-column:2;font-size:15px;line-height:1.6}
+footer{background:var(--foot);color:#e6eef8;padding-block:36px;font-size:15px}footer p{max-width:46em}footer p+p{margin-top:8px}
+@media(max-width:760px){.hero,article{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:1fr}.row small{grid-column:1}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}#sun{animation:r 1.4s cubic-bezier(.2,.7,.2,1)}@keyframes r{from{transform:translateY(70px)}}}
+</style>
+</head>
+<body>
+<header>
+<svg class="scene" viewBox="0 0 1200 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle id="sun" cx="600" cy="150" r="118" style="fill:var(--sun)"/>
+<path d="M0 128Q170 70 350 122T720 128T1200 92V210H0Z" style="fill:var(--hill2)"/>
+<path d="M0 176Q230 120 480 170T900 166T1200 150V210H0Z" style="fill:var(--hill)"/>
+</svg>
+<div class="w">
+<div class="top"><a class="logo" href="#latest">AI Digital Healing</a><nav aria-label="메뉴"><a href="#latest">오늘</a><a href="#archive">지난 호</a></nav></div>
+<div class="hero"><div><p class="d" id="date">불러오는 중</p><h1 id="head">매일 아침 AI 뉴스 다섯 가지</h1><p class="s" id="sum"></p></div><ol class="toc" id="toc"></ol></div>
+</div>
+</header>
+<main class="w"><div id="list"></div><div class="end" id="end"></div></main>
+<section class="arc" id="archive"><div class="w"><h2>지난 호</h2><label for="q" style="position:absolute;clip-path:inset(50%)">지난 호 검색</label><input id="q" type="search" placeholder="제목이나 날짜로 찾기"><div id="rows"></div></div></section>
+<footer><div class="w"><p>AI Digital Healing은 매일 아침 전 세계 AI 뉴스를 모아 중요한 다섯 가지를 고릅니다.</p><p>기사 선정과 요약은 AI가 합니다. 틀린 내용이 있을 수 있으니 중요한 판단을 하기 전에는 출처의 원문을 확인하세요.</p></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const url=u=>/^https:\/\//.test(u)?esc(u):'#';
+const day=d=>{const[y,m,n]=d.split('-').map(Number);return `${y}년 ${m}월 ${n}일 ${'일월화수목금토'[new Date(y,m-1,n).getDay()]}요일`};
+const get=async p=>{const r=await fetch(p,{cache:'no-cache'});if(!r.ok)throw Error(p);return r.json()};
+let all=[],cur='',busy=0;
+const rows=()=>{const q=$('q').value.trim().toLowerCase();
+ const hit=all.filter(x=>[x.date,day(x.date),x.headline,...x.titles].join(' ').toLowerCase().includes(q));
+ $('rows').innerHTML=hit.map(x=>`<a class="row" href="#${esc(x.date)}"><span>${esc(day(x.date))}</span><b>${esc(x.headline)}</b><small>${x.titles.map(esc).join(' / ')}</small></a>`).join('')||'<p>찾는 내용이 없습니다. 다른 낱말로 찾아보세요.</p>'};
+const show=async(d,scroll)=>{
+ const n=++busy,s=await get(`issues/${d}.json`);if(n!==busy)return;cur=d;
+ $('date').textContent=`${day(s.date)}, 제${s.no}호`;$('head').textContent=s.headline;$('sum').textContent=s.summary;
+ $('toc').innerHTML=s.items.map((x,i)=>`<li><a href="#news-${i+1}">${i+1}<span>${esc(x.title)}</span></a></li>`).join('');
+ $('list').innerHTML=s.items.map((x,i)=>`<article id="news-${i+1}"><div><p class="k"><b>${i+1}</b>${esc(x.topic)}</p><h2>${esc(x.title)}</h2></div><div><p class="lead">${esc(x.lead)}</p><ul>${x.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><h3>왜 중요한가</h3><p>${esc(x.why)}</p>${x.caveat?`<h3>확인할 점</h3><p>${esc(x.caveat)}</p>`:''}<div class="src"><strong>출처</strong>${x.sources.map(o=>`<a href="${url(o.url)}" target="_blank" rel="noopener">${esc(o.title)} <span>(${esc(o.name)})</span></a>`).join('')}</div></div></article>`).join('');
+ const i=all.findIndex(x=>x.date===d),a=all[i+1],b=all[i-1];
+ $('end').innerHTML='<button id="copy">이번 호 텍스트 복사</button>'+(a?`<a class="btn" href="#${esc(a.date)}">이전 호</a>`:'')+(b?`<a class="btn" href="#${esc(b.date)}">다음 호</a>`:'');
+ $('copy').onclick=async e=>{const t=`AI Digital Healing, ${day(s.date)}\n\n`+s.items.map((x,i)=>`${i+1}. ${x.title}\n${x.lead}\n${x.sources[0].url}`).join('\n\n');
+  try{await navigator.clipboard.writeText(t);e.target.textContent='복사했습니다'}catch{e.target.textContent='복사하지 못했습니다'}};
+ if(scroll)scrollTo(0,0)};
+const route=async()=>{const h=location.hash.slice(1);
+ try{if(/^news-\d$|^archive$/.test(h)){if(!cur)await show(all[0].date);$(h)?.scrollIntoView();return}
+ const d=all.some(x=>x.date===h)?h:all[0].date;await show(d,true)}
+ catch{$('date').textContent='이 호를 불러오지 못했습니다. 새로고침해 주세요.'}};
+$('q').oninput=rows;addEventListener('hashchange',route);
+get('issues/index.json').then(x=>{all=x;rows();route()}).catch(()=>{$('date').textContent='뉴스를 불러오지 못했습니다. 새로고침해 주세요.'});
+}
+</script>
+</body>
+</html>
