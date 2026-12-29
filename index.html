@@ -27,7 +27,7 @@ header{background:var(--sky);position:relative;overflow:hidden}
 .top nav a:hover{text-decoration:underline}
 .bar{position:sticky;top:0;z-index:5;background:var(--sky)}
 #menu{min-height:44px;padding:8px 16px;font-size:15px}
-#panel{position:absolute;inset:100% 0 auto;background:var(--bg);border-block:1.5px solid var(--ink);max-height:calc(100vh - 80px);overflow-y:auto;overscroll-behavior:contain;padding-block:22px 26px}
+#panel{position:absolute;inset:100% 0 auto;background:var(--bg);border-block:1.5px solid var(--ink);max-height:calc(100vh - 130px);overflow-y:auto;overscroll-behavior:contain;padding-block:22px 26px}
 #panel .w{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px clamp(24px,5vw,72px)}
 #panel h2{font-size:18px;margin-bottom:6px}#panel ol,#panel ul{list-style:none;padding:0}
 #panel a{display:block;padding:10px 0;line-height:1.5;font-weight:500;text-decoration:none}#panel a:hover{text-decoration:underline;text-underline-offset:4px}
@@ -58,13 +58,14 @@ input{font:16px "IBM Plex Sans KR",sans-serif;width:100%;max-width:420px;min-hei
 .row{display:grid;grid-template-columns:9.5em 1fr;gap:4px 20px;padding:16px 0;border-top:1.5px solid var(--ink);text-decoration:none}
 .row b:hover{text-decoration:underline}.row small{grid-column:2;font-size:15px;line-height:1.6}
 footer{background:var(--foot);color:#e6eef8;padding-block:36px;font-size:15px}footer p{max-width:46em}footer p+p{margin-top:8px}footer p.cr{margin-top:22px;padding-top:18px;border-top:1px solid #3a4f6d;max-width:none;font-weight:500;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}.cr span{margin-left:auto;white-space:nowrap}
-@media(max-width:420px){.logo{font-size:17px;white-space:nowrap}.top{gap:6px}.top nav{gap:0}.top nav a{padding-inline:7px;white-space:nowrap}#menu{padding-inline:12px;white-space:nowrap}}
+.top nav a,#menu,.logo{white-space:nowrap}
+@media(max-width:600px){.top{flex-wrap:wrap;gap:2px 16px;padding-block:10px 8px}.top nav{width:100%;flex-wrap:wrap;justify-content:space-between;gap:0}.top nav a{padding-inline:2px}#menu{padding-inline:14px}}
 @media(max-width:760px){.hero,article,#panel .w{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:1fr}.row small{grid-column:1}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}#sun{animation:r 1.4s cubic-bezier(.2,.7,.2,1)}@keyframes r{from{transform:translateY(70px)}}}
 </style>
 </head>
 <body>
-<div class="bar"><div class="w top"><a class="logo" href="#latest">AI Digital Healing</a><nav aria-label="메뉴"><a href="#latest">오늘</a><a href="#archive">지난 호</a><button id="menu" aria-expanded="false" aria-controls="panel">목차</button></nav></div>
+<div class="bar"><div class="w top"><a class="logo" href="#latest">AI Digital Healing</a><nav aria-label="메뉴"><a href="#latest">오늘</a><a href="#archive">지난 호</a><button id="menu" aria-expanded="false" aria-controls="panel">목차</button><a href="https://digital-content-icheon-yeoju.kimchankon.chatgpt.site/" target="_blank" rel="noopener">소개</a><a href="https://blog.naver.com/csjjblu" target="_blank" rel="noopener">블로그</a></nav></div>
 <div id="panel" hidden><div class="w"><div><h2 id="pday">이번 호</h2><ol id="pnews"></ol></div><div><h2>최근 호</h2><ul id="pold"></ul><a href="#archive">지난 호 전체 보기와 검색</a></div></div></div></div>
 <header>
 <svg class="scene" viewBox="0 0 1200 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
