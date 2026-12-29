@@ -1,0 +1,128 @@
+{
+ "date": "2026-12-29",
+ "no": 2,
+ "headline": "중국, 첫 포괄적 AI 법안 심의를 시작하다",
+ "summary": "중국이 AI 전반을 다루는 첫 법률의 심의에 들어갔고, 한국은 AI 비서가 낸 개인정보 사고의 책임이 사업자에게 있다는 기준을 내놨습니다. OpenAI는 4분기 내부 목표에 미치지 못했다는 보도로 관련 주가까지 흔들었습니다.",
+ "items": [
+  {
+   "topic": "정책, 중국",
+   "title": "중국 최고 입법기관, 81개 조항의 첫 포괄적 AI 법안 심의 착수",
+   "lead": "중국 전국인민대표대회 상무위원회가 28일 AI 전반을 다루는 첫 법률 초안의 1차 심의를 시작했습니다. 초안은 6개 장, 81개 조항으로 이뤄졌습니다.",
+   "points": [
+    "AI를 위험 수준과 특성에 따라 나눠 관리하고, ‘핵심 AI’에는 별도 규정을 둡니다.",
+    "개발부터 활용까지 전 과정의 안전 위험을 다루며, 안전 의무를 어기면 법적 책임을 묻습니다.",
+    "AI 정책을 조율하는 국가 차원의 체계를 만들고, 연구개발과 산업 활용도 지원합니다."
+   ],
+   "why": "지금까지 중국은 추천 알고리즘, 딥페이크, 생성형 AI 등을 분야별 규정으로 다뤘습니다. 이를 하나로 묶는 상위 법이 생기면 중국 AI 기업은 물론, 중국 모델을 쓰거나 중국에서 서비스하는 해외 기업의 기준도 달라질 수 있습니다.",
+   "caveat": "법안 전문은 아직 공개되지 않아 ‘핵심 AI’의 범위 등은 알 수 없습니다. 다음 달 수정안을 공개해 의견을 받을 예정이며, 통과는 내년 이맘때로 예상됩니다.",
+   "sources": [
+    {
+     "name": "Tom's Hardware",
+     "title": "China calls for ‘international cooperation’ in new all-encompassing AI bill",
+     "url": "https://tomshardware.com/tech-industry/artificial-intelligence/china-calls-for-international-cooperation-in-new-all-encompassing-ai-bill-draft-guardrails-have-been-in-development-since-2017"
+    },
+    {
+     "name": "Dataconomy",
+     "title": "China Submits First Comprehensive AI Law For Review",
+     "url": "https://dataconomy.com/2026/12/28/china-submits-first-comprehensive-ai-law-for-review"
+    }
+   ]
+  },
+  {
+   "topic": "산업, 투자",
+   "title": "OpenAI, 4분기 매출 목표 미달 보도… 한 분기 현금 소진 135억 달러",
+   "lead": "OpenAI의 매출 성장이 둔화해 4분기 실적이 내부 목표에 못 미쳤다고 파이낸셜타임스가 28일 보도했습니다. 최근 분기에 쓴 현금은 135억 달러로 전해졌습니다.",
+   "points": [
+    "연환산 매출은 여름에 500억 달러에 이른 뒤 성장 속도가 느려졌습니다.",
+    "OpenAI는 2030년까지 컴퓨팅 인프라에 약 6,000억 달러를 쓸 계획이며, 내년 상반기 상장을 목표로 하고 있습니다.",
+    "보도 뒤 28일 개장 전 거래에서 코어위브는 5.4%, 네비우스는 4.9%, 오라클은 3.1% 내렸습니다."
+   ],
+   "why": "OpenAI의 지출 계획은 클라우드와 반도체 기업의 실적 기대를 떠받치고 있습니다. 매출이 계획을 따라가지 못하면 그 부담이 AI 공급망 전체로 번질 수 있다는 점을 시장이 확인했습니다.",
+   "caveat": "익명의 관계자를 인용한 보도이며, 확인한 기사들에는 OpenAI의 공식 입장이 없었습니다.",
+   "sources": [
+    {
+     "name": "Yahoo Finance, Investing.com 기사",
+     "title": "OpenAI revenue growth slows as Q4 results miss targets, FT reports",
+     "url": "https://finance.yahoo.com/technology/ai/articles/openai-revenue-growth-slows-q4-054830540.html"
+    },
+    {
+     "name": "StockAnalysis",
+     "title": "OpenAI burned $13.5B last quarter and trails Q4 revenue targets",
+     "url": "https://stockanalysis.com/news/openai-burns-13-5b-trails-q4-targets/"
+    }
+   ]
+  },
+  {
+   "topic": "반도체, 싱가포르",
+   "title": "싱가포르, 엔비디아 칩 서버 576대를 빼돌린 혐의로 메가스피드 기소",
+   "lead": "싱가포르 당국이 클라우드 기업 메가스피드를 두 건의 혐의로 기소했습니다. 엔비디아 AI 칩이 든 서버 576대, 약 1억 6,180만 달러어치를 다른 회사로 넘기는 데 공모했다는 내용입니다.",
+   "points": [
+    "당국은 메가스피드가 아페리아 인터내셔널과 짜고 서버를 슈퍼파이에 넘겼다고 봅니다. 아페리아는 구매 과정의 허위 신고 혐의로 먼저 기소됐습니다.",
+    "이번 수사로 지금까지 개인 5명과 기업 7곳이 기소됐습니다. 다음 재판 절차는 2월 22일입니다.",
+    "메가스피드는 중국 기업에 칩을 우회 공급했다는 의혹으로 미국에서도 형사 수사를 받고 있습니다."
+   ],
+   "why": "미국의 칩 수출통제가 법률로 강화되는 시점에, 우회 거래의 길목으로 꼽혀온 동남아에서도 단속이 본격화하고 있습니다. AI 서버를 사고파는 기업은 최종 사용자가 누구인지 확인할 책임이 더 커집니다.",
+   "caveat": "아직 유죄가 확정되지 않은 혐의입니다. 싱가포르 사건은 허위 신고와 범죄수익에 관한 것으로 미국 수출통제 위반을 다루지 않으며, 메가스피드는 미국에서 기소되지 않았습니다.",
+   "sources": [
+    {
+     "name": "AP, Courthouse News 게재",
+     "title": "Singapore charges Megaspeed over alleged illegal transfers of Nvidia AI chips",
+     "url": "https://www.courthousenews.com/singapore-charges-megaspeed-over-alleged-illegal-transfers-of-nvidia-ai-chips/"
+    },
+    {
+     "name": "Tom's Hardware",
+     "title": "메가스피드 기소 내용과 서버 내역",
+     "url": "https://www.tomshardware.com/tech-industry/big-tech/singapore-charges-former-nvidia-customer-megaspeed-over-usd162-million-ai-server-smuggling-conspiracy-embattled-firm-faces-fines-up-to-twice-the-alleged-fraud-proceeds"
+    }
+   ]
+  },
+  {
+   "topic": "정책, 한국",
+   "title": "AI 비서가 개인정보를 잘못 보내면 책임은 사업자에게",
+   "lead": "개인정보보호위원회가 28일 ‘에이전틱 AI 개인정보 처리 안내서’를 공개했습니다. AI가 스스로 판단해 움직였더라도 처리 목적과 방법을 정한 사업자가 원칙적으로 책임진다는 내용입니다.",
+   "points": [
+    "호텔 예약을 맡긴 이용자의 이름과 연락처를 숙소에 전달하는 것처럼, 맡긴 일에 필요하고 예상할 수 있는 제공은 요건을 갖추면 별도 동의 없이 할 수 있습니다.",
+    "조회나 요약 같은 저위험 작업은 AI에 맡길 수 있지만, 대량 삭제나 외부 전송처럼 되돌리기 어려운 작업은 사람이 미리 확인하고 승인해야 합니다.",
+    "이용자는 AI가 기억하는 자신의 정보를 보고, 고치고, 지울 수 있어야 합니다."
+   ],
+   "why": "예약과 결제까지 대신하는 AI가 늘면서 사고가 났을 때 누가 책임지는지가 불분명했습니다. 기업에는 서비스 설계의 기준이 생기고, 이용자는 승인 버튼을 눌렀다는 이유로 기술적 오류의 책임까지 떠안지 않게 됩니다.",
+   "caveat": "새 의무를 만든 것이 아니라 현행 개인정보 보호법을 AI 에이전트에 어떻게 적용할지 설명한 안내서입니다. 현행법에 맞지 않는 부분은 법 개정을 검토합니다.",
+   "sources": [
+    {
+     "name": "한국경제",
+     "title": "AI 비서, 개인정보 잘못 보내면…처리 목적·방법 정한 사업자 책임",
+     "url": "https://www.hankyung.com/article/202612286365g"
+    },
+    {
+     "name": "서울경제",
+     "title": "“AI 비서 오작동 책임 기업에”…개인정보 보호 기준 마련",
+     "url": "https://m.sedaily.com/article/20131572"
+    }
+   ]
+  },
+  {
+   "topic": "보안, 개인정보",
+   "title": "Claude 데스크톱 앱에서 알리지 않은 기기 점검 기능 발견, Anthropic이 중단",
+   "lead": "Anthropic의 Claude 데스크톱 앱에 사용자에게 알리지 않은 기기 점검 기능 ‘엄버 핀치’가 들어 있던 사실이 드러났습니다. 비판이 일자 회사는 기능을 껐습니다.",
+   "points": [
+    "개발자의 오프라인 실험에서 이 기능은 시스템을 153차례 조회해 136개 항목의 보고서를 만들었습니다.",
+    "항목에는 하드웨어 정보, 사용자 이름, 백신 프로그램, 네트워크 포트, 5초 동안의 키보드와 마우스 입력 횟수 등이 포함됐습니다.",
+    "Anthropic 직원 애디 오스마니는 계정 대량 생성과 무단 재판매를 잡기 위한 시험이었고, 일부 사용자에게만 적용됐으며 대화 내용은 읽지 않았다고 설명했습니다."
+   ],
+   "why": "AI 앱이 PC 안에서 하는 일이 늘수록 무엇을 수집하는지 미리 알리는 일이 신뢰의 핵심이 됩니다. Claude 데스크톱 앱을 쓴다면 최신 버전으로 업데이트하는 것이 좋습니다. 최신 버전(20.3155.2)에는 이 기능이 없다고 합니다.",
+   "caveat": "수집 항목은 외부 개발자의 실험 결과입니다. 누가 대상이었는지, 이미 모은 정보를 보관하는지는 밝혀지지 않았습니다. 참고로 이 뉴스레터는 Anthropic의 AI인 Claude가 작성합니다.",
+   "sources": [
+    {
+     "name": "Android Authority",
+     "title": "Anthropic removes hidden device scanner from Claude",
+     "url": "https://www.androidauthority.com/claude-desktop-hidden-device-scanner-removed-3750308/"
+    },
+    {
+     "name": "The Decoder",
+     "title": "Anthropic faces criticism over hidden data collection in Claude apps",
+     "url": "https://the-decoder.com/anthropic-faces-criticism-over-hidden-data-collection-in-claude-apps/"
+    }
+   ]
+  }
+ ]
+}
