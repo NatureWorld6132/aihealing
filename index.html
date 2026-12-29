@@ -58,6 +58,10 @@ input{font:16px "IBM Plex Sans KR",sans-serif;width:100%;max-width:420px;min-hei
 .row{display:grid;grid-template-columns:9.5em 1fr;gap:4px 20px;padding:16px 0;border-top:1.5px solid var(--ink);text-decoration:none}
 .row b:hover{text-decoration:underline}.row small{grid-column:2;font-size:15px;line-height:1.6}
 footer{background:var(--foot);color:#e6eef8;padding-block:36px;font-size:15px}footer p{max-width:46em}footer p+p{margin-top:8px}footer p.cr{margin-top:22px;padding-top:18px;border-top:1px solid #3a4f6d;max-width:none;font-weight:500;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}.cr span{margin-left:auto;white-space:nowrap}
+#sub{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:18px;background:rgb(8 17 32/.62)}#sub[hidden]{display:none}
+#sub>div{width:100%;max-width:440px;max-height:100%;overflow-y:auto;background:var(--bg);border-radius:14px;padding:30px 28px 18px;outline:0}
+#sub h2{font-size:26px}#sub p{margin-top:12px}#sub .go{display:block;margin-top:22px;background:var(--sun);border-color:var(--sun);color:#10213a;text-align:center;font-weight:700}
+#sub .x{display:flex;flex-wrap:wrap;justify-content:space-between;margin-top:10px}#sub .x button{background:none;border:0;color:var(--soft);padding-inline:4px;font-size:15px}
 .top nav a,#menu,.logo{white-space:nowrap}
 @media(max-width:600px){.top{flex-wrap:wrap;gap:2px 16px;padding-block:10px 8px}.top nav{width:100%;flex-wrap:wrap;justify-content:space-between;gap:0}.top nav a{padding-inline:2px}#menu{padding-inline:14px}}
 @media(max-width:760px){.hero,article,#panel .w{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:1fr}.row small{grid-column:1}}
@@ -80,8 +84,11 @@ footer{background:var(--foot);color:#e6eef8;padding-block:36px;font-size:15px}fo
 <main class="w"><div id="list"></div><div class="end" id="end"></div></main>
 <section class="arc" data-sec="archive"><div class="w"><h2>지난 호</h2><label for="q" style="position:absolute;clip-path:inset(50%)">지난 호 검색</label><input id="q" type="search" placeholder="제목이나 날짜로 찾기"><div id="rows"></div></div></section>
 <footer><div class="w"><p>AI Digital Healing은 매일 아침 전 세계 AI 뉴스를 모아 중요한 다섯 가지를 고릅니다.</p><p>기사 선정과 요약은 AI가 합니다. 틀린 내용이 있을 수 있으니 중요한 판단을 하기 전에는 출처의 원문을 확인하세요.</p><p class="cr">©2026 AI Goniajeossi - 매일아침 AI 뉴스 자동 큐레이션<span>AI Digital Healing Lab</span></p></div></footer>
+<div id="sub" hidden><div role="dialog" aria-modal="true" aria-labelledby="subt" tabindex="-1"><h2 id="subt">매일 아침, AI 뉴스 다섯 가지를 메일로 받아보세요</h2><p>신청서를 작성하면 새 호를 이메일로 무료로 보내드립니다. 언제든 구독을 취소할 수 있습니다.</p><a class="btn go" id="subgo" target="_blank" rel="noopener">구독 신청하기</a><div class="x"><button id="subweek">7일 동안 보지 않기</button><button id="subx">닫기</button></div></div></div>
 <script>
 {
+// Subscription form address. While it is empty the popup and the menu entry stay off.
+const SUB_URL='https://forms.gle/9kggP3wqpD1pqMbn6';
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const url=u=>/^https:\/\//.test(u)?esc(u):'#';
@@ -112,6 +119,17 @@ const route=async(first)=>{const h=location.hash.slice(1);
  catch{$('date').textContent='이 호를 불러오지 못했습니다. 새로고침해 주세요.'}};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
  menu(false);const h=a.getAttribute('href').slice(1);if(/^news-\d$|^archive$/.test(h)){e.preventDefault();jump(h)}else if(location.hash.slice(1)===h){e.preventDefault();scrollTo(0,0)}});
+if(/^https:\/\//.test(SUB_URL)){
+ const box=$('sub'),put=d=>{try{localStorage.setItem('sub-hide',Date.now()+d*864e5)}catch{}};
+ const close=()=>{box.hidden=true},open=()=>{menu(false);box.hidden=false;box.firstElementChild.focus({preventScroll:true})};
+ $('subgo').href=SUB_URL;$('subgo').onclick=()=>{put(365);close()};$('subweek').onclick=()=>{put(7);close()};$('subx').onclick=close;
+ box.onclick=e=>{if(e.target===box)close()};
+ document.addEventListener('keydown',e=>{if(box.hidden)return;if(e.key==='Escape')close();
+  if(e.key==='Tab'){const f=[...box.querySelectorAll('a,button')],i=f.indexOf(document.activeElement);if(e.shiftKey&&i<1){e.preventDefault();f.at(-1).focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
+ const b=document.createElement('a');b.href=SUB_URL;b.textContent='구독';b.onclick=e=>{e.preventDefault();open()};document.querySelector('.top nav').append(b);
+ let until=0;try{until=+localStorage.getItem('sub-hide')||0}catch{}
+ if(Date.now()>until)open();
+}
 $('menu').onclick=()=>menu($('panel').hidden);
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.bar'))menu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('panel').hidden){menu(false);$('menu').focus()}});
